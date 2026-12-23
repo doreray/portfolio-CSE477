@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hoang Lam Pham Page{% endblock %}</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='main/css/navbar.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='main/css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='main/css/footer.css') }}"
+    />
+    <link
+      rel="shortcut icon"
+      href="{{ url_for('static', filename='main/images/favicon.ico') }}"
+    />
+    {% block extracss %}{% endblock %}
+    <script
+      src="{{ url_for('static', filename='main/js/main.js') }}"
+      defer
+    ></script>
+    {% block extrajs %}{% endblock %}
+</head>
+<body>
+    <article>
+        <header></header>
+        <nav class="navbar">
+            <div class="navbar-content">
+                <h1 class="navbar-title">Final Exam</h1>
+
+                <!-- Hamburger menu for mobile view -->
+                <img
+                    class="menu-toggle"
+                    src="{{ url_for('static', filename='main/images/menu-bar.png') }}"
+                    alt="Menu Icon"
+                    loading="lazy"
+                />
+
+                <!-- Link buttons and linkedin icon -->
+                <div class="button-row">
+                    <a href="/home" class="button">Home</a>
+
+                    <!-- Check if logged in by checking session for user email -->
+                    {% if user %}
+                    <a href="/createevent" class="button">Create a New Event</a>
+                    <a href="/joinevent" class="button">Join an Existing Event</a>
+                    <a href="/logout" class="button">Logout</a>
+                    {% else %}
+                    <a href="/login" class="button">Login</a>
+                    <a href="/register" class="button">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Menu for mobile view, hidden otherwise -->
+            <div class="mobile-menu">
+                <a href="/home">Home</a>
+                {% if user %}
+                <a href="/createevent">Create a New Event</a>
+                <a href="/joinevent">Join an Existing Event</a>
+                <a href="/logout">Logout</a>
+                {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+        <!-- The main content  -->
+        <main class="main">{% block maincontent %}{% endblock %}</main>
+
+        <!-- The footer of the file -->
+        <footer class="footer">
+            <p>&copy; 2026 Hoang Lam Pham</p>
+        </footer>
+    </article>
+</body>
+</html>

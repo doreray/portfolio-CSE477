@@ -1,0 +1,11 @@
+.footer {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #5d8c5d;
+    color: #ffffff;
+    font-size: 0.8em;
+    font-weight: 700;
+    padding: 5px;
+    
+}

@@ -1,0 +1,170 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.main{
+    text-align: justify;
+    min-height: 90vh;
+}
+
+.home-container {
+    width: 80vw;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.home-title{
+    font-size: 2em;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.home-subtitle{
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 40px;
+}
+
+.home-authentication-buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.home-login-button{
+    background-color: #5d8c5d;
+    color: #fafcfa;
+    border: 2px solid #5d8c5d;
+    box-sizing: border-box;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+    align-content: center;
+    border-radius: 20px;
+    height: 5vh;
+    width: 10vw;
+    font-size: clamp(0.8em, 1.5vw, 1em);
+    transition: all 0.2s ease;
+    margin-bottom: 5px;
+
+    /* Show ... if too long */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-login-button:hover {
+    transform: scale(1.01);
+    background-color: #fafcfa;
+    color: #5d8c5d;
+}
+
+.home-login-button:active {
+  transform: scale(0.99);
+}
+
+.home-register-button{
+    background-color: #fafcfa;
+    color: #5d8c5d;
+    border: 2px solid #5d8c5d;
+    box-sizing: border-box;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+    align-content: center;
+    border-radius: 20px;
+    height: 5vh;
+    width: 10vw;
+    font-size: clamp(0.8em, 1.5vw, 1em);
+    transition: all 0.2s ease;
+    margin-bottom: 5px;
+
+    /* Show ... if too long */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-register-button:hover {
+    background-color: #5d8c5d;
+    color: #fafcfa;
+    transform: scale(1.01);
+}
+
+.home-register-button:active {
+  transform: scale(0.99);
+}
+
+.home-createevent-button{
+    background-color: #5d8c5d;
+    color: #fafcfa;
+    border: 2px solid #5d8c5d;
+    box-sizing: border-box;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+    align-content: center;
+    border-radius: 20px;
+    height: 5vh;
+    width: 15vw;
+    font-size: clamp(0.8em, 1.5vw, 1em);
+    transition: all 0.2s ease;
+    margin-bottom: 5px;
+
+    /* Show ... if too long */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-createevent-button:hover {
+    transform: scale(1.01);
+    background-color: #fafcfa;
+    color: #5d8c5d;
+}
+
+.home-createevent-button:active {
+  transform: scale(0.99);
+}
+
+.home-joinevent-button{
+    background-color: #fafcfa;
+    color: #5d8c5d;
+    border: 2px solid #5d8c5d;
+    box-sizing: border-box;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+    align-content: center;
+    border-radius: 20px;
+    height: 5vh;
+    width: 15vw;
+    font-size: clamp(0.8em, 1.5vw, 1em);
+    transition: all 0.2s ease;
+    margin-bottom: 5px;
+
+    /* Show ... if too long */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-joinevent-button:hover {
+    background-color: #5d8c5d;
+    color: #fafcfa;
+    transform: scale(1.01);
+}
+
+.home-joinevent-button:active {
+  transform: scale(0.99);
+}

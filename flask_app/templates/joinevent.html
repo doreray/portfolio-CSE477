@@ -1,0 +1,45 @@
+{% extends "shared/layout.html" %} {% block title %}Join Event{% endblock %} 
+{% block extracss %}
+<link rel="stylesheet" href="{{ url_for('static', filename='joinevent/css/joinevent.css') }}">
+{% endblock %}
+{% block maincontent %}
+<div class="joinevent-container">
+  <h1 class="joinevent-title">Your Events</h1>
+  {% if not events %}
+  <p class="joinevent-subtitle">
+    It looks like you haven't created or been invited to any events yet.
+  </p>
+  {% else %}
+  <p class="joinevent-subtitle">
+    Here are some events you created or invited to:
+  </p>
+  {% endif %}
+
+  <div class="joinevent-event-list">
+    {% for event in events %}
+    <div class="joinevent-event-item">
+      <h2 class="joinevent-event-name">{{ event['event_name'] }}</h2>
+      <h3 class="joinevent-event-creator">Created by: {{ creator }}</h3>
+      <p class="joinevent-time">
+        Start: {{ event['start_datetime'].strftime('%Y-%m-%d') }} at {{
+        event['start_datetime'].strftime('%I:%M %p') }}
+      </p>
+      <p class="joinevent-time">
+        End: {{ event['end_datetime'].strftime('%Y-%m-%d') }} at {{
+        event['end_datetime'].strftime('%I:%M %p') }}
+      </p>
+      <a href="/event/{{ event['event_id'] }}" class="joinevent-view-button"
+        >View Details</a
+      >
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if not events %}
+    <a href="/createevent" class="joinevent-createevent-button">Create Event</a>
+  {% endif %}
+
+</div>
+{% endblock %} {% block extrajs %}
+<script src="{{ url_for('static', filename='joinevent/js/joinevent.js') }}"></script>
+{% endblock %}

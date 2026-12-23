@@ -1,0 +1,131 @@
+/* Navigation bar */
+.navbar{
+    background: #5d8c5d;
+    width: 100vw;
+    height: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar-title{
+    color: #ffffff;
+    font-weight: 750;
+    font-size:1.2em;
+    max-width: 60vw;
+
+    /* Show ... if too long */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.navbar-content{
+    width: 80vw;
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-content p{
+    color: #ffffff;
+    font-weight: 750;
+}
+
+/* Link buttons */
+.button-row{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    height:4vh;
+    max-width: 40vw;
+}
+
+.button {
+    display: flex;
+    background-color: #5d8c5d;
+    color: #ffffff;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+    align-items: center;
+    border-radius: 5px;
+    height: 100%;
+    padding: 0px 10px;
+    font-size: clamp(0.65em, 1.5vw, 1em);
+}
+
+/* hover effect */
+.button:hover {
+    transition: transform 0.2s ease;
+    background-color: #497349;
+    transform: translateY(-2px);
+    opacity: 0.8;
+}
+
+/* click effect */
+.button:active {
+    transition: transform 0.2s ease;
+    transform: translateY(0px);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.mobile-menu{
+    display: none;
+}
+
+/* Mobile mode when screen is small */
+@media (max-width: 650px) {
+
+    .button-row {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+        color: #ffffff;
+    }
+
+    .mobile-menu {
+        display: none;
+        flex-direction: column;
+        background: #548554;
+        width: 100%;
+        position: absolute;
+        top: 5vh;
+        left: 0;
+    }
+
+    .mobile-menu a {
+        padding: 12px;
+        text-align: center;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .mobile-menu a:hover {
+        background-color: #497349;
+        transition: all 0.2s ease;
+        opacity: 0.8;
+    }
+
+    .mobile-menu a:active {
+        background-color: #497349;
+        transform: scale(0.95);
+    }
+
+    .mobile-menu.show {
+        display: flex;
+    }
+
+    .navbar-title {
+        font-size: 1.2em;
+    }
+}

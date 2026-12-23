@@ -1,0 +1,65 @@
+{% extends "shared/layout.html" %} {% block title %}Create Event{% endblock %} 
+{% block extracss %}
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='createevent/css/createevent.css') }}" />
+{% endblock %}
+{% block maincontent %}
+<div class="createevent-container">
+  <h1 class="createevent-title">Create a New Event</h1>
+  <p class="createevent-subtitle">Please fill out the form below to create a new event.</p>
+  <form id="createevent-form" class="createevent-form">
+    <div class="createevent-form-group">
+      <label for="event-name" class="createevent-label">Event Name</label>
+      <input type="text" id="event-name" name="event-name" placeholder="Enter event name" class="createevent-input" title="Enter event name" required />
+    </div>
+
+    <div class="datetime-group">
+        <div class="createevent-form-group">
+        <label for="start-date" class="createevent-label">Start Date</label>
+        <input type="date" id="start-date" name="start-date" class="createevent-input" title="Select start date" required />
+        </div>
+
+        <div class="createevent-form-group">
+        <label for="end-date" class="createevent-label">End Date</label>
+        <input type="date" id="end-date" name="end-date" class="createevent-input" title="Select end date" required />
+        </div>
+    </div>
+
+    <div class="datetime-group">
+        <div class="createevent-form-group">
+            <label for="start-time" class="createevent-label">Start Time</label>
+            <select id="start-time" name="start-time" class="createevent-input" title="Select start time" required>
+                <option value="" disabled selected>Select start time</option>
+                {% for hour in range(0, 24) %}
+                    <option value="{{ '%02d:00' % hour }}">{{ '%02d:00' % hour }}</option>
+                    <option value="{{ '%02d:30' % hour }}">{{ '%02d:30' % hour }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="createevent-form-group">
+            <label for="end-time" class="createevent-label">End Time</label>
+            <select id="end-time" name="end-time" class="createevent-input" title="Select end time" required>
+                <option value="" disabled selected>Select end time</option>
+                {% for hour in range(0, 24) %}
+                    <option value="{{ '%02d:00' % hour }}">{{ '%02d:00' % hour }}</option>
+                    <option value="{{ '%02d:30' % hour }}">{{ '%02d:30' % hour }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="createevent-form-group">
+      <label for="participants" class="createevent-label">Participants</label>
+      <input type="text" id="participants" name="participants" placeholder="JohnDoe@email.com, JaneDoe@email.com,..." class="createevent-input" title="Enter participant names" />
+      <p class="createevent-subtitle">Please enter participant email addresses separated by commas.</p>
+    </div>
+
+    <div id="createevent-error"></div>
+
+    <input type="submit" class="createevent-submit-button" value="Create Event"/>
+  </form>
+
+{% endblock %}
+
+{% block extrajs %}
+    <script src="{{ url_for('static', filename='createevent/js/createevent.js') }}"></script>
+{% endblock %}

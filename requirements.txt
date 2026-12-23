@@ -1,0 +1,7 @@
+flask
+cryptography
+Flask-SocketIO
+eventlet
+gunicorn
+Flask-Failsafe
+mysql-connector-python

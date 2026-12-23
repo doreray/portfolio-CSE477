@@ -1,0 +1,99 @@
+{% extends "shared/layout.html" %} {% block title %}Event{% endblock %} 
+{% block extracss %}
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='event/css/event.css') }}">
+{% endblock %}
+
+{% block maincontent %}
+<div class="event-container">
+  <div class="event-details">
+    <h1 class="event-title">{{ event['event_name'] }}</h1>
+
+    <p class="event-datetime">
+      <span class="event-datetime-label">Date Range: </span>{{
+      event['start_datetime'].strftime('%B %d, %Y') }} - {{
+      event['end_datetime'].strftime('%B %d, %Y') }}
+    </p>
+    <p class="event-datetime">
+      <span class="event-datetime-label">Time Range: </span>{{
+      event['start_datetime'].strftime('%I:%M %p') }} - {{
+      event['end_datetime'].strftime('%I:%M %p') }}
+    </p>
+  </div>
+
+  <div class="event-best-time">
+    <h2 class="event-best-time-title">Best Time to Meet</h2>
+    <div class="event-best-time-content"></div>
+  </div>
+
+  <div class="event-availability">
+    <div class="event-availability-container">
+        <h3 class="event-availability-title">Availability</h3>
+        <p class="event-availability-instruction">Pick a mode, then click on a slot to apply. </p>
+        <p class="event-availability-instruction">Deselect the mode and click on a slot to clear.</p>
+        <div class="event-availability-selector">
+        <button id="select-available" class="available-button">Available</button>
+        <button id="select-maybe" class="maybe-button">Maybe</button>
+        <button id="select-unavailable" class="unavailable-button">Unavailable</button>
+        </div>
+    </div>
+
+    <div class="event-availability-content">
+      <div class="event-availability-group-legend">
+        <h3 class="legend-title">Group availability</h3>
+        <div class="legend-item">
+          <span class="legend-color-available-3"></span>
+          <span class="legend-label">3+ Available</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color-available-2"></span>
+          <span class="legend-label">2 Available</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color-available-1"></span>
+          <span class="legend-label">1 Available</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color-maybe"></span>
+          <span class="legend-label">Maybe</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color-unavailable"></span>
+          <span class="legend-label">Unavailable</span>
+        </div>
+      </div>
+      <div class="event-availability-grid-wrapper">
+            <div id="event-availability-grid" class="event-availability-grid"></div>
+        </div>
+      <div class="event-availability-user-legend">
+        <h3 class="legend-title">Your availability</h3>
+        <div class="legend-item">
+          <span class="legend-user-available"></span>
+          <span class="legend-label">Available</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-user-maybe"></span>
+          <span class="legend-label">Maybe</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-user-unavailable"></span>
+          <span class="legend-label">Unavailable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %} 
+
+{% block extrajs %}
+<script>
+    const EVENT_ID = "{{ event['event_id'] }}";
+    const START = "{{ event['start_datetime'].isoformat() }}";
+    const END = "{{ event['end_datetime'].isoformat() }}";
+    const CURRENT_USER_EMAIL = "{{ user }}"
+    const PARTICIPANT_COUNT = "{{ participant_count | int }}"
+</script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='event/js/event.js') }}">
+</script>
+{% endblock %}
